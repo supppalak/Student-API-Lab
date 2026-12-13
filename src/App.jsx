@@ -192,6 +192,9 @@ function App() {
     }
   };
 
+  const featuredStudent = students[0];
+  const featuredScore = featuredStudent?.marks?.[0]?.score;
+
   return (
     <main className="shell">
       <header className="topbar">
@@ -218,14 +221,42 @@ function App() {
       </header>
 
       <section className="intro">
-        <div>
+        <div className="intro-title">
           <p className="eyebrow">BASDLI507 · AI Assisted Software Development Lab</p>
           <h1>One clear record.<br /><em>Every student.</em></h1>
         </div>
-        <p className="intro-copy">
-          A secure record service for the department. Search, sort, enroll and update without another
-          spreadsheet floating through email.
-        </p>
+        <div className="intro-side">
+          <p className="intro-copy">
+            A secure record service for the department. Search, sort, enroll and update without another
+            spreadsheet floating through email.
+          </p>
+          <a className="browse-link" href="#records">Browse the directory <span aria-hidden="true">↓</span></a>
+          <aside className="hero-preview" aria-label="Latest student record preview">
+            <div className="preview-bar">
+              <span className="preview-title">Latest record</span>
+              <span className="preview-status">JSON view</span>
+            </div>
+            <div className="preview-record">
+              <span className="preview-avatar">{featuredStudent?.name?.slice(0, 2).toUpperCase() || '—'}</span>
+              <div className="preview-person">
+                <strong>{featuredStudent?.name || 'Directory ready'}</strong>
+                <small>
+                  {featuredStudent
+                    ? `${featuredStudent.rollNumber} · ${featuredStudent.marks?.[0]?.subject || 'No course'}`
+                    : 'Create a record to see it here'}
+                </small>
+              </div>
+              <strong className="preview-score">{featuredScore ?? '—'}</strong>
+            </div>
+            <div className="preview-meter" aria-hidden="true">
+              <span style={{ transform: `scaleX(${(featuredScore || 0) / 100})` }} />
+            </div>
+            <div className="preview-foot">
+              <code>GET /api/students</code>
+              <span>Public read</span>
+            </div>
+          </aside>
+        </div>
       </section>
 
       <section className="metrics" aria-label="Student API summary">
@@ -239,7 +270,7 @@ function App() {
       </section>
 
       <div className="workspace">
-        <section className="records" aria-labelledby="records-title">
+        <section className="records" id="records" aria-labelledby="records-title">
           <div className="section-heading">
             <div>
               <p className="section-number">01 / Directory</p>
