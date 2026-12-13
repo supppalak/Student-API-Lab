@@ -46,7 +46,7 @@ async function request(path, options = {}, retry = true) {
 }
 
 export const api = {
-  health: () => request('/health'),
+  health: () => request('/api/health'),
   students: ({ page, limit, search, sort }) => {
     const params = new URLSearchParams({ page, limit });
     if (search) params.set('search', search);

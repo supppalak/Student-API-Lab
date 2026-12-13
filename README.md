@@ -42,6 +42,17 @@ Supported list query parameters are `page`, `limit`, `search` and `sort`. Set `s
 
 ## Free deployment
 
+The repository also includes a Vercel catch-all function at `api/[...path].js`. Import the GitHub repository into Vercel, add the environment variables below for Production and Preview, and redeploy.
+
+| Variable | Purpose |
+| --- | --- |
+| `MONGODB_URI` | Atlas connection string including `/student_api_lab` |
+| `JWT_SECRET` | Secret used to sign access tokens |
+| `JWT_REFRESH_SECRET` | Separate secret used to sign refresh tokens |
+| `CORS_ORIGIN` | Deployed Vercel URL |
+
+Allow Atlas network access from `0.0.0.0/0` because Vercel Functions use dynamic IP addresses. The browser uses `/api/health`; `/health` remains available through the serverless rewrite.
+
 The included `render.yaml` deploys the full app to Render's free web-service plan:
 
 1. Create an Atlas **M0** cluster, a database user, and allow access from Render (Atlas Network Access → `0.0.0.0/0`). Copy the driver connection string.

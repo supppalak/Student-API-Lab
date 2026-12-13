@@ -14,7 +14,7 @@ import { errorHandler, notFound } from './middleware/errorHandler.js';
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const clientBuild = path.resolve(currentDirectory, '../dist');
 
-export function createApp() {
+export function createApp({ databaseReady } = {}) {
   const app = express();
   const allowList = (process.env.CORS_ORIGIN || '')
     .split(',')
@@ -34,7 +34,10 @@ export function createApp() {
   app.use(mongoSanitize());
   app.use(xss());
 
+  if (databaseReady) app.use('/api', databaseReady);
+
   app.get('/health', (_req, res) => res.json({ status: 'ok', uptime: process.uptime() }));
+  app.get('/api/health', (_req, res) => res.json({ status: 'ok', uptime: process.uptime() }));
   app.use('/api/auth', authRoutes);
   app.use('/api/students', studentRoutes);
   app.use(notFound);

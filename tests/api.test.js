@@ -4,7 +4,6 @@ import path from 'node:path';
 import { after, before, test } from 'node:test';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createApp } from '../server/app.js';
 import { connectDatabase } from '../server/config/database.js';
 
 process.env.JWT_SECRET = 'test-access-secret-with-enough-length';
@@ -33,9 +32,11 @@ before(async () => {
   const dbPath = path.resolve('.mongodb-test');
   await mkdir(dbPath, { recursive: true });
   mongo = await MongoMemoryServer.create({ instance: { dbPath } });
-  await connectDatabase(mongo.getUri());
+  process.env.MONGODB_URI = mongo.getUri();
+  await connectDatabase();
   await mongoose.connection.dropDatabase();
-  server = createApp().listen(0);
+  const { default: serverlessApp } = await import('../api/[...path].js');
+  server = serverlessApp.listen(0);
   await new Promise((resolve) => server.once('listening', resolve));
   baseUrl = `http://127.0.0.1:${server.address().port}`;
 });
@@ -50,6 +51,10 @@ test('health and JWT registration work', async () => {
   const health = await request('/health');
   assert.equal(health.response.status, 200);
   assert.equal(health.body.status, 'ok');
+
+  const apiHealth = await request('/api/health');
+  assert.equal(apiHealth.response.status, 200);
+  assert.equal(apiHealth.body.status, 'ok');
 
   const registered = await request('/api/auth/register', {
     method: 'POST',
