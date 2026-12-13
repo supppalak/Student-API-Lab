@@ -1,0 +1,8 @@
+.mongodb-test/
+.playwright-mcp/
+dist/
+node_modules/
+tests/
+Student-API-Lab-*.pdf
+student-api-*.png
+redesign-*.png
