@@ -1,0 +1,12 @@
+node_modules/
+.env
+dist/
+.vite/
+coverage/
+.mongodb-binaries/
+.mongodb-test/
+.playwright-mcp/
+.impeccable/
+student-api-*.png
+Student-API-Lab-BASDLI507.pptx (1).pdf
+npm-debug.log*
